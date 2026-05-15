@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal Popup Window</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(to right,#2563eb,#1e3a8a);
+      overflow:hidden;
+    }
+
+    /* Main Container */
+    .container{
+      text-align:center;
+      color:white;
+    }
+
+    .container h1{
+      font-size:50px;
+      margin-bottom:15px;
+    }
+
+    .container p{
+      font-size:18px;
+      margin-bottom:30px;
+      color:#dbeafe;
+    }
+
+    /* Open Button */
+    .open-btn{
+      padding:14px 30px;
+      border:none;
+      background:white;
+      color:#2563eb;
+      font-size:18px;
+      font-weight:bold;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .open-btn:hover{
+      transform:scale(1.05);
+      background:#dbeafe;
+    }
+
+    /* Overlay */
+    .overlay{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.6);
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      visibility:hidden;
+      opacity:0;
+      transition:0.4s;
+    }
+
+    /* Active Overlay */
+    .overlay.active{
+      visibility:visible;
+      opacity:1;
+    }
+
+    /* Modal Box */
+    .modal{
+      width:400px;
+      background:white;
+      padding:35px;
+      border-radius:16px;
+      position:relative;
+      text-align:center;
+
+      transform:translateY(-50px) scale(0.9);
+      opacity:0;
+      transition:0.4s ease;
+    }
+
+    /* Show Modal Animation */
+    .overlay.active .modal{
+      transform:translateY(0) scale(1);
+      opacity:1;
+    }
+
+    /* Close Button */
+    .close-btn{
+      position:absolute;
+      top:12px;
+      right:15px;
+      border:none;
+      background:none;
+      font-size:28px;
+      cursor:pointer;
+      color:#555;
+      transition:0.3s;
+    }
+
+    .close-btn:hover{
+      color:red;
+      transform:rotate(90deg);
+    }
+
+    /* Icon */
+    .modal-icon{
+      font-size:55px;
+      color:#2563eb;
+      margin-bottom:15px;
+    }
+
+    .modal h2{
+      margin-bottom:10px;
+      color:#111827;
+    }
+
+    .modal p{
+      color:#6b7280;
+      margin-bottom:25px;
+      line-height:1.6;
+    }
+
+    /* Form */
+    .input-box{
+      position:relative;
+      margin-bottom:18px;
+    }
+
+    .input-box i{
+      position:absolute;
+      top:14px;
+      left:12px;
+      color:#6b7280;
+    }
+
+    .input-box input{
+      width:100%;
+      padding:12px 12px 12px 40px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    .input-box input:focus{
+      border-color:#2563eb;
+    }
+
+    /* Submit Button */
+    .submit-btn{
+      width:100%;
+      padding:13px;
+      border:none;
+      background:#2563eb;
+      color:white;
+      border-radius:8px;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .submit-btn:hover{
+      background:#1d4ed8;
+    }
+
+    /* Responsive */
+    @media(max-width:500px){
+
+      .container h1{
+        font-size:35px;
+      }
+
+      .container p{
+        font-size:16px;
+      }
+
+      .modal{
+        width:90%;
+        padding:25px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <h1>Modern Modal Popup</h1>
+
+    <p>
+      Click the button below to open a beautiful popup modal window.
+    </p>
+
+    <button class="open-btn" id="openModal">
+      Open Modal
+    </button>
+
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay">
+
+    <!-- Modal -->
+    <div class="modal">
+
+      <!-- Close Button -->
+      <button class="close-btn" id="closeModal">
+        &times;
+      </button>
+
+      <!-- Icon -->
+      <div class="modal-icon">
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <!-- Heading -->
+      <h2>Join Our Community</h2>
+
+      <p>
+        Fill in your details below and become part of our amazing platform.
+      </p>
+
+      <!-- Form -->
+      <form>
+
+        <div class="input-box">
+          <i class="fa-solid fa-user"></i>
+
+          <input type="text"
+          placeholder="Enter your name"
+          required>
+        </div>
+
+        <div class="input-box">
+          <i class="fa-solid fa-envelope"></i>
+
+          <input type="email"
+          placeholder="Enter your email"
+          required>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Submit
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // Select Elements
+    const openModal =
+      document.getElementById("openModal");
+
+    const closeModal =
+      document.getElementById("closeModal");
+
+    const overlay =
+      document.getElementById("overlay");
+
+    // Open Modal
+    openModal.addEventListener("click", () => {
+
+      overlay.classList.add("active");
+
+    });
+
+    // Close Modal
+    closeModal.addEventListener("click", () => {
+
+      overlay.classList.remove("active");
+
+    });
+
+    // Close on Outside Click
+    overlay.addEventListener("click", (e) => {
+
+      if(e.target === overlay){
+
+        overlay.classList.remove("active");
+
+      }
+
+    });
+
+    // ESC Key Close
+    document.addEventListener("keydown", (e) => {
+
+      if(e.key === "Escape"){
+
+        overlay.classList.remove("active");
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
